@@ -1,0 +1,16 @@
+﻿@model HostelManagementSystem.Models.Booking
+
+<h2>Delete Booking</h2>
+
+<div>
+    <p>Are you sure you want to delete this booking?</p>
+    <p><strong>Student:</strong> @Model.Student.FullName</p>
+    <p><strong>Room:</strong> @Model.Room.RoomNumber</p>
+    <p><strong>Check-In Date:</strong> @Model.CheckInDate.ToShortDateString()</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="BookingID" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

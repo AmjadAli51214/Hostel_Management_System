@@ -1,0 +1,11 @@
+﻿@model HostelManagementSystem.Models.Booking
+
+<h2>Booking Details</h2>
+
+<div>
+    <p><strong>Student:</strong> @Model.Student.FullName</p>
+    <p><strong>Room:</strong> @Model.Room.RoomNumber</p>
+    <p><strong>Check-In Date:</strong> @Model.CheckInDate.ToShortDateString()</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

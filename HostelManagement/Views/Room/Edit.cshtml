@@ -1,0 +1,39 @@
+﻿@model HostelManagementSystem.Models.Room
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<h2>Edit Room</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="RoomID" />
+
+    <div class="mb-3">
+        <label asp-for="RoomNumber" class="form-label"></label>
+        <input asp-for="RoomNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RoomType" class="form-label"></label>
+        <input asp-for="RoomType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxCapacity" class="form-label"></label>
+        <input asp-for="MaxCapacity" class="form-control" type="number" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MonthlyRent" class="form-label"></label>
+        <input asp-for="MonthlyRent" class="form-control" type="number" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select" asp-items="@(new SelectList(new List<string> { "Available", "Full", "Maintenance" }, Model.Status))">
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,39 @@
+﻿@model IEnumerable<HostelManagementSystem.Models.Room>
+@{
+    ViewData["Title"] = "Rooms";
+}
+
+<h2>Rooms</h2>
+<a asp-action="Create" class="btn btn-primary mb-2">Add New Room</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Room Number</th>
+            <th>Type</th>
+            <th>Max Capacity</th>
+            <th>Current Occupancy</th>
+            <th>Monthly Rent</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var room in Model)
+        {
+            <tr>
+                <td>@room.RoomNumber</td>
+                <td>@room.RoomType</td>
+                <td>@room.MaxCapacity</td>
+                <td>@room.CurrentOccupancy</td>
+                <td>@room.MonthlyRent</td>
+                <td>@room.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@room.RoomID" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@room.RoomID" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@room.RoomID" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

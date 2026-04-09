@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <a asp-controller="Student" asp-action="Index" style="text-decoration:none">
+            <div class="card bg-primary text-white p-3">
+                <h3>Students</h3>
+                <p class="display-6">@ViewBag.StudentCount</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Room" asp-action="Index" style="text-decoration:none">
+            <div class="card bg-success text-white p-3">
+                <h3>Rooms</h3>
+                <p class="display-6">@ViewBag.RoomCount</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-controller="Booking" asp-action="Index" style="text-decoration:none">
+            <div class="card bg-warning text-dark p-3">
+                <h3>Bookings</h3>
+                <p class="display-6">@ViewBag.BookingCount</p>
+            </div>
+        </a>
+    </div>
+</div>
